@@ -39,7 +39,15 @@ app.get('/', (req, res) => {
     let u = req.query.u;
 
     if (!w || !h || !u) {
-        return res.json({ error: "กรุณากรอกข้อมูลให้ครบถ้วน" });
+        return res.json({ error: "กรอกข้อมูลให้ครบ" });
+    }
+
+    if (isNaN(Number(w)) || isNaN(Number(h))) {
+        return res.json({ error: "Weight , height ต้องเป็นตัวเลขเท่านั้น" });
+    }
+
+    if (u !== "cm" && u !== "m") {
+        return res.json({ error: "หน่วยไม่ถูกต้อง" });
     }
 
     let calculation = calculateBMI(Number(w), Number(h),u);
@@ -55,5 +63,5 @@ app.get('/', (req, res) => {
 });
 
 app.listen(3001, () => {
-  console.log('Server is running on port 3001');
+  console.log('PORT 3001 !*^*!');
 });
